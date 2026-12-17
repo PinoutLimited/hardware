@@ -51,4 +51,4 @@ Wall: 2–3 countersunk screws into the junction box, or 2 × 3M Command strips.
 
 Printed and assembled on 4–7.12.2026 (PLA Basic, Bambu H2D and X1C): all parts fit, the
 Middle_Frame prints clean with supports, the 3M strips fit the Wall_Frame pads.
-The clear USB-C insert is not test-fitted yet.
+The clear USB-C insert from v1 fits.
