@@ -7,6 +7,8 @@ pio run -e em-esp32s3 -e es-sds-esp8266 -e ir-esp32 -e ir-esp32c6 -e sws-1g-e-es
 
 The IR Remote runs the official Tasmota IR build; no custom firmware is needed.
 
+The kit is the assembled device: the board in its case with six through-hole IR LEDs around the edge and an external Wi-Fi antenna. A bare board without those LEDs can only receive IR.
+
 1. Connect the board over USB-C. It has a USB-serial bridge (CH340) with auto-reset, so the Boot button is not needed.
 2. Flash `tasmota32-ir.factory.bin`, either from the official [Tasmota web installer](https://tasmota.github.io/install/) (choose **Tasmota32 IR**) or with esptool:
    ```bash

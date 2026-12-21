@@ -1,5 +1,7 @@
 Status: tested
 
+> **Note (21.12.2026):** the IR Remote dev kits now shipped are assembled differently from these files: six through-hole IR LEDs fitted at assembly, bent towards the case wall, and the ESP32-WROOM-32UE with an external antenna. `PCB/BOM.xlsx` and `PCB/PickAndPlace.csv` here list SMD IR LEDs (LKIR30102C, SFH 4253-Z) that are not on those boards; bare boards from this batch come without IR LEDs. The pin mapping is the same: GPIO4 — IR LEDs, GPIO5 — IR receiver.
+
 Rested factory:
 * JLCPCB
 
