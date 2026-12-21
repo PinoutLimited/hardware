@@ -3,6 +3,28 @@
 Что бы самостоятельно скомпилировать прошивку из оригинального репозитория Tasmota используйте команду
 pio run -e em-esp32s3 -e es-sds-esp8266 -e ir-esp32 -e ir-esp32c6 -e sws-1g-e-esp32 -e sws-2g-e-esp32
 
+## IR Remote (ESP32): официальный Tasmota IR и наш шаблон
+
+На IR Remote ставится официальная сборка Tasmota IR, отдельная прошивка не нужна.
+
+В наборе — собранный прибор: плата в корпусе с шестью выводными ИК-светодиодами по краю и внешней Wi-Fi-антенной. Голая плата без этих светодиодов умеет только принимать ИК.
+
+1. Подключите плату по USB-C. На ней USB-последовательный мост (CH340) с автосбросом, кнопку Boot держать не нужно.
+2. Запишите `tasmota32-ir.factory.bin` через официальный [веб-установщик Tasmota](https://tasmota.github.io/install/) (вариант **Tasmota32 IR**) или через esptool:
+   ```bash
+   python -m esptool --port <PORT> --chip esp32 --baud 921600 write_flash 0x0 tasmota32-ir.factory.bin
+   ```
+   Файл: https://ota.tasmota.com/tasmota32/release/tasmota32-ir.factory.bin
+3. Подключитесь к точке доступа платы `tasmota-XXXXXX`, откройте http://192.168.4.1 и подключите плату к своей Wi-Fi.
+4. В **Configuration → Template** вставьте шаблон и отметьте **Activate**:
+   ```json
+   {"NAME":"Robonomics IR remote","GPIO":[1,1,1,1,1056,1088,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,0,0,0,0,1,1,1,1,1,0,0,1],"FLAG":0,"BASE":1}
+   ```
+   GPIO4 управляет ИК-светодиодами, GPIO5 — ИК-приёмник.
+5. Проверка в **Console**: направьте любой пульт на плату и нажмите кнопку, Tasmota напишет `IrReceived`. Отправка: `IRsend` для телевизоров и `IRhvac` для кондиционеров, например `IRhvac {"Vendor":"GREE","Power":"On","Mode":"Cool","Temp":24}`.
+
+Раздел **Configuration** в конце страницы (скрипт отправки в Robonomics) — для Energy Monitor.
+
 # Инструкция по прошивке устройств Robonomics Hardware
 ## На русском языке
 
@@ -11,7 +33,7 @@ pio run -e em-esp32s3 -e es-sds-esp8266 -e ir-esp32 -e ir-esp32c6 -e sws-1g-e-es
 2. Распакуйте архив в отдельную папку.
 
 ### 2. Подготовка прошивки
-1. Загрузите актуальную версию прошивки для вашего устройства с [релизов Robonomics Hardware](https://github.com/airalab/hardware/releases).
+1. Загрузите актуальную версию прошивки для вашего устройства с [релизов Robonomics Hardware](https://github.com/PinoutLimited/hardware/releases).
 2. Поместите файл прошивки (например, `em-esp32c6.factory.bin`) в папку с `esptool`.
 
 ### 3. Подключение устройства
