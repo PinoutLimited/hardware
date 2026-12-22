@@ -1,8 +1,12 @@
 name: build tasmota firmware
+# Builds the Tasmota firmwares only when firmware/ changes, or by hand (Actions → Run workflow).
+# Before 22.12.2026 it ran on every push to this mostly descriptive repo and failed on upstream Tasmota master (Ivan).
 on:
   push:
-#    paths:
-#      - 'firmware/**'
+    paths:
+      - 'firmware/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
 jobs:
   checkout:
     runs-on: ubuntu-latest
