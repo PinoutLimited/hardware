@@ -39,7 +39,7 @@ Altruist Insight — ESP32-C6–based indoor air-quality monitor with SCD41 carb
 - **Dimensions & Weight:**
     - 95 x 11 x 81 mm, 75 g
 - **Operation Temperature and Humidity:**
-    - 0°C … +40°C
+    - 0°C … +35°C
     - 10 … 90% RH
 
 ## Sensors Specification
