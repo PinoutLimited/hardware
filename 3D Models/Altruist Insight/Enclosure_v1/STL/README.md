@@ -21,6 +21,6 @@ STL files for 3D-printing the Altruist Insight enclosure. Printed in PLA plastic
 
 ## Printing
 
-- **Material:** PLA (for indoor use, 0–40°C)
+- **Material:** PLA (for indoor use, 0–35°C)
 - **Recommended layer height:** 0.2 mm
 - **Supports required** for Bumper_Part.stl

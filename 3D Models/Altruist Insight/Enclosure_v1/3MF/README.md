@@ -10,7 +10,7 @@
 
 ## Printing
 
-- **Material:** PLA (for indoor use, 0–40°C)
+- **Material:** PLA (for indoor use, 0–35°C)
 - The first plate uses a textured build plate; the second plate uses a smooth build plate.
 - **Recommended layer height:** 0.2 mm
 - **No supports required** for most parts
