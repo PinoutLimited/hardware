@@ -40,6 +40,8 @@ Altruist Urban — ESP32-C6–based outdoor air-quality monitor with SDS011 part
 - **Operation Temperature and Humidity:**
     - −10°C … +40°C
     - 10 … 90% RH
+    - Housing withstands direct sun up to +45°C
+    - If your region is very hot and the device stays in the sun all day, choose the Extreme Edition case (coming soon)
 
 ## Sensors Specification
 
