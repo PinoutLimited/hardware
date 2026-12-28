@@ -313,7 +313,7 @@ pip install paho-mqtt
 
 ## Лицензия
 
-MIT / Public Domain. Open Source проект на базе Meshtastic (GPL).
+MIT / Public Domain. Использует Meshtastic® (GPL-3.0) как отдельный неизменённый компонент; этот проект не является производным от него. Meshtastic® — зарегистрированный товарный знак Meshtastic LLC.
 
 ---
 

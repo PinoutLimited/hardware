@@ -68,4 +68,4 @@ meshtastic-altruist-bridge/
 
 ## License
 
-MIT / Public Domain. Open Source project based on Meshtastic (GPL).
+MIT / Public Domain. Uses Meshtastic® (GPL-3.0) as a separate, unmodified component; this project is not derived from it. Meshtastic® is a registered trademark of Meshtastic LLC.
