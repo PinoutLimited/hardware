@@ -33,6 +33,7 @@ meshtastic-altruist-bridge/
 ├── scripts/
 │   └── journal_to_mqtt.py   # Python bridge (journalctl → MQTT)
 └── config/
+    ├── backpack-meshtastic.yaml  # Altruist LoRa Backpack settings, see guides/backpack-settings.ru.md
     ├── meshtasticd.yaml     # LoRa module configuration
     ├── mosquitto.conf       # MQTT broker configuration
     └── mesh-mqtt-bridge.service  # Systemd service file
