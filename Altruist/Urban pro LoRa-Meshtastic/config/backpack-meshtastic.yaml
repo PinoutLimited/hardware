@@ -1,0 +1,30 @@
+# Meshtastic settings for the Altruist LoRa Backpack
+# (Heltec WiFi LoRa 32 V4-R8 OLED, accessory for Altruist Urban, in development,
+# for evaluation). Not for the TFT version of the board: its display uses GPIO47
+# and GPIO48.
+#
+# The file holds only what differs from factory Meshtastic, so flash the board
+# with "Erase and Install" first: the default LongFast channel comes from there.
+#
+#   meshtastic --port <PORT> --configure backpack-meshtastic.yaml
+#
+# The LoRa region is left out on purpose. A new board has region UNSET and does
+# not transmit until someone sets the region of the country where it will be used:
+#
+#   meshtastic --port <PORT> --set lora.region <REGION>
+
+config:
+  lora:
+    # Ceiling in dBm until the backpack antenna is measured. In regions with a
+    # lower limit the firmware reduces it by itself.
+    tx_power: 17
+
+module_config:
+  serial:
+    enabled: true
+    # Urban sends framed ToRadio protobufs; the text modes do not accept them.
+    mode: PROTO
+    baud: BAUD_115200
+    # Heltec GPIO48 receives from Urban IO22, GPIO47 transmits to Urban IO20.
+    rxd: 48
+    txd: 47
